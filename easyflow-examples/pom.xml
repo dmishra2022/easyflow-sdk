@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.claridecsolution</groupId>
+        <artifactId>easyflow-parent</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>easyflow-examples</artifactId>
+    <name>EasyFlow Examples</name>
+    <description>Reference flows and sample code. Not published to Maven Central.</description>
+
+    <properties>
+        <!-- Prevent accidental deployment of the examples module. -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+        <maven.install.skip>true</maven.install.skip>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.claridecsolution</groupId>
+            <artifactId>easyflow-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.claridecsolution</groupId>
+            <artifactId>easyflow-spring-ai</artifactId>
+        </dependency>
+        <!--
+            Phase 8: every example that used to hand-wire AgentNode +
+            ToolExecutorNode now runs on top of AgentHarness, so the
+            harness module is a first-class example dependency.
+        -->
+        <dependency>
+            <groupId>org.claridecsolution</groupId>
+            <artifactId>easyflow-harness</artifactId>
+        </dependency>
+
+        <!--
+            The parental-leave reference deployment ships as a runnable
+            Spring Boot web app under com.easyflow.examples.leave.api so
+            the flow can be driven via REST. The following deps make that
+            possible; none of them affect the other example classes.
+        -->
+        <dependency>
+            <groupId>org.claridecsolution</groupId>
+            <artifactId>easyflow-spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <!--
+            Canned governance suites (prompt injection, PII leak) from
+            design doc §13. Exposed as both a CI test and a Swagger
+            endpoint for interactive validation.
+        -->
+        <dependency>
+            <groupId>org.claridecsolution</groupId>
+            <artifactId>easyflow-eval</artifactId>
+        </dependency>
+        <!--
+            Swagger UI + OpenAPI 3 at /swagger-ui.html and /v3/api-docs.
+            springdoc 2.7.x is compatible with Spring Boot 3.4.x.
+        -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.7.0</version>
+        </dependency>
+        <!--
+            The leave API keeps employees, policies, fulfilment writes and
+            the audit timeline in JDBC tables: an H2 file by default,
+            Postgres when LEAVE_DB_URL points at one.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.3.232</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-openai</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-anthropic</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.claridecsolution</groupId>
+            <artifactId>easyflow-persistence-jdbc</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Test -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.claridecsolution</groupId>
+            <artifactId>easyflow-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Examples module skips sources/javadoc jars (not published). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
+            </plugin>
+            <!--
+                `mvn -pl easyflow-examples spring-boot:run` launches the
+                parental-leave REST API (LeaveApiApplication) on :18090.
+                The repackage goal also builds a runnable "fat" jar at
+                target/easyflow-examples-*.jar.
+            -->
+            <plugin>
+                <!--
+                    Version is managed in the parent's <pluginManagement>
+                    (so the `spring-boot` prefix is also resolvable from
+                    the reactor root). We only declare the execution here.
+                -->
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.easyflow.examples.leave.api.LeaveApiApplication</mainClass>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals><goal>repackage</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

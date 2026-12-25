@@ -1,0 +1,23 @@
+server:
+  port: ${PORT:18090}
+
+spring:
+  application:
+    name: easyflow-leave-api
+  datasource:
+    url: ${LEAVE_DB_URL:jdbc:h2:file:./data/leave;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH}
+    username: ${LEAVE_DB_USER:sa}
+    password: ${LEAVE_DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:leave-schema.sql
+
+leave:
+  model:
+    # openai or anthropic; when blank, the provider whose key is set is used (OpenAI first).
+    provider: ${LEAVE_MODEL_PROVIDER:}
+    # Defaults to gpt-4o-mini or claude-3-5-haiku-latest.
+    name: ${LEAVE_MODEL:}
+    openai-api-key: ${OPENAI_API_KEY:}
+    anthropic-api-key: ${ANTHROPIC_API_KEY:}

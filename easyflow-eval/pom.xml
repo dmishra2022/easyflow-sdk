@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.claridecsolution</groupId>
+        <artifactId>easyflow-parent</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>easyflow-eval</artifactId>
+    <name>EasyFlow :: Evaluation Suites</name>
+    <description>Canned evaluation suites for EasyFlow agents (prompt injection, PII leak, etc.).</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.claridecsolution</groupId>
+            <artifactId>easyflow-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.claridecsolution</groupId>
+            <artifactId>easyflow-harness</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!--
+            Spring AI chat types used by LlmJudge. Optional because
+            callers using ScriptedJudge or Expectations alone do not
+            need Spring AI on their classpath.
+        -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-client-chat</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!--
+            Jackson for ScenarioLoader / EvalBaseline JSON parsing. Pulled
+            in explicitly because easyflow-eval doesn't otherwise depend
+            on Spring AI (which already brings Jackson transitively in
+            downstream modules).
+        -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+
+        <!--
+            JUnit 5 Jupiter API lands on the main classpath because
+            AgentEvalRunner exposes a @TestFactory helper. The
+            dependency is optional so callers who only use the
+            programmatic runner don't inherit it.
+        -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.claridecsolution</groupId>
+            <artifactId>easyflow-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

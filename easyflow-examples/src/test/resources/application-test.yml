@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:leave-test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+
+leave:
+  model:
+    enabled: false
